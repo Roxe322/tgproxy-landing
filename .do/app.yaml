@@ -6,3 +6,6 @@ static_sites:
     deploy_on_push: true
     repo: Roxe322/tgproxy-landing
   name: sample-html
+  # Injects TG_PROXY_URL / TG_WEBPROXY_URL (build-time, encrypted envs set in the
+  # App Platform dashboard — never commit their values here).
+  build_command: bash build.sh

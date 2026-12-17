@@ -1,23 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open Telegram Proxy</title>
-  <script>
-    const tgUrl = "__TG_PROXY_URL__";
-    window.addEventListener("load", () => {
-      window.location.replace(tgUrl);
-    });
-  </script>
+  <meta name="robots" content="noindex">
+  <title>Telegram Proxy</title>
   <style>
-    body { font-family: sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
-    a { display: inline-block; margin-top: 16px; padding: 10px 14px; border-radius: 8px; text-decoration: none; background: #0a84ff; color: white; }
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    .card { border: 1px solid #8884; border-radius: 12px; padding: 16px; margin: 16px 0; }
+    .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .card p { margin: 4px 0 0; opacity: .8; }
+    a.btn { display: inline-block; margin-top: 12px; padding: 10px 14px; border-radius: 8px; text-decoration: none; background: #0a84ff; color: #fff; }
   </style>
 </head>
 <body>
-  <h1>Opening Telegram…</h1>
-  <p>If nothing happened, tap the button below.</p>
-  <a href="__TG_PROXY_URL__">Open Telegram</a>
+  <h1>Telegram Proxy</h1>
+  <p>Выбери тип прокси. Если не уверен, бери обычный.</p>
+
+  <div class="card">
+    <h2>Обычный (MTProto, FakeTLS)</h2>
+    <p>Работает во всех приложениях Telegram: iOS, Android, Desktop, macOS.</p>
+    <a class="btn" href="__TG_PROXY_URL__">Подключить обычный</a>
+  </div>
+
+  <div class="card">
+    <h2>WEB (через HTTPS)</h2>
+    <p>Выглядит как обычный HTTPS-сайт на порту 443. Нужен, если обычный блокируют. Работает в свежих версиях Telegram Desktop и iOS. Если по кнопке ничего не происходит, значит, твой клиент такой тип не поддерживает.</p>
+    <a class="btn" href="__TG_WEBPROXY_URL__">Подключить WEB</a>
+  </div>
 </body>
 </html>
