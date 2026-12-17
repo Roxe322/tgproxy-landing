@@ -14,11 +14,12 @@ Share `/tls/` or `/web/` for one-tap setup, or `/` when the recipient should cho
 
 ## Secrets
 
-Proxy links contain secrets and are **not** stored in this public repo. Pages contain the placeholders `__TG_PROXY_URL__` and `__TG_WEBPROXY_URL__`, and `build.sh` replaces them at build time.
+Proxy links contain secrets and are **not** stored in this public repo. Pages contain the placeholders `__TG_PROXY_URL__` and `__TG_WEBPROXY_URL__`, and `build.sh` writes the filled-in pages to `dist/` at build time.
 
 App Platform settings (component → Settings):
 
 - **Build command:** `bash build.sh`
+- **Output directory:** `dist`
 - **Environment variables** (scope *Build time*, *Encrypt* ticked):
   - `TG_PROXY_URL` — `tg://proxy?server=…&port=…&secret=ee…`
   - `TG_WEBPROXY_URL` — `tg://webproxy?server=…&secret=dd…`
@@ -32,5 +33,5 @@ To rotate a secret, update the env var and redeploy. No commit is needed.
 ```bash
 TG_PROXY_URL='tg://proxy?server=example.com&port=443&secret=ee00' \
 TG_WEBPROXY_URL='tg://webproxy?server=example.com&secret=dd00' \
-bash build.sh && git diff --stat && git checkout -- index.html tls web
+bash build.sh && ls -R dist
 ```

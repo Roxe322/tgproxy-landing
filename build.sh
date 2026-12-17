@@ -18,15 +18,19 @@ for v in "$TG_PROXY_URL" "$TG_WEBPROXY_URL"; do
   case "$v" in *[\"\<\>\'\ ]*) echo "proxy URL contains characters unsafe for HTML/JS" >&2; exit 1 ;; esac
 done
 
+# Output goes to dist/ (App Platform "Output directory"); sources stay untouched.
+OUT=dist
+rm -rf "$OUT"
 for f in index.html tls/index.html web/index.html; do
+  mkdir -p "$OUT/$(dirname "$f")"
   content=$(<"$f")
   # Quoted replacements: '&' in the URLs must stay literal (bash 5.2 patsub_replacement).
   content=${content//__TG_PROXY_URL__/"$TG_PROXY_URL"}
   content=${content//__TG_WEBPROXY_URL__/"$TG_WEBPROXY_URL"}
-  printf '%s\n' "$content" > "$f"
+  printf '%s\n' "$content" > "$OUT/$f"
 done
 
-if grep -rl '__TG_[A-Z]*_URL__' index.html tls web; then
+if grep -rl '__TG_[A-Z]*_URL__' "$OUT"; then
   echo "unreplaced placeholder left in the files above" >&2
   exit 1
 fi
