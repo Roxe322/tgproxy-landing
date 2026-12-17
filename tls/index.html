@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Telegram Proxy</title>
+  <script>
+    const tgUrl = "__TG_PROXY_URL__";
+    window.addEventListener("load", () => { window.location.replace(tgUrl); });
+  </script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    a.btn { display: inline-block; margin-top: 16px; padding: 10px 14px; border-radius: 8px; text-decoration: none; background: #0a84ff; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Открываю Telegram…</h1>
+  <p>Если ничего не произошло, нажми кнопку.</p>
+  <a class="btn" href="__TG_PROXY_URL__">Подключить прокси</a>
+  <p><a href="/">Другие варианты</a></p>
+</body>
+</html>
